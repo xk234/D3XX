@@ -1,0 +1,13 @@
+{
+  "name": "D3XX Packet Engine",
+  "short_name": "D3XX",
+  "description": "Local-first authenticated D3XX packet encryption.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050a08",
+  "theme_color": "#050a08",
+  "icons": [
+    { "src": "/d3xx-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
