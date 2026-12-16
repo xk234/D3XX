@@ -1,7 +1,17 @@
-const CACHE = "d3xx-shell-v4";
+const CACHE = "d3xx-shell-v5";
 self.addEventListener("install", (event) => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
-  for (const path of ["/", "/manifest.webmanifest", "/d3xx-icon.svg"]) { const response = await fetch(path, { cache: "reload" }); if (response.ok) await cache.put(path, response); }
+  const page = await fetch("/", { cache: "reload" });
+  if (page.ok) {
+    const html = await page.clone().text();
+    await cache.put("/", page);
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]);
+    await Promise.allSettled(assets.map(async path => { const response = await fetch(path); if (response.ok) await cache.put(path, response); }));
+  }
+  for (const path of ["/manifest.webmanifest", "/d3xx-icon.svg"]) {
+    const response = await fetch(path, { cache: "reload" });
+    if (response.ok) await cache.put(path, response);
+  }
   await self.skipWaiting();
 })()));
 self.addEventListener("activate", (event) => event.waitUntil((async () => {
