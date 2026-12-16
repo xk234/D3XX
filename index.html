@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050a08" />
+<meta name="description" content="D3XX — local-first authenticated packet encryption." />
+<title>D3XX // Local Packet Engine</title>
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="/"><span class="sigil">D</span><span>D3XX <small>// PACKET ENGINE</small></span></a><span class="local-status"><i></i> LOCAL-FIRST</span></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">0xD3XX · AUTHENTICATED BYTE CONTAINER</div><h1>D3XX <em>PACKET ENGINE</em></h1><p>Compact packets. Authenticated encryption. Incremental processing. Built to run locally and work offline.</p><div class="tags"><span>NO BACKEND</span><span>OFFLINE-FIRST</span><span>AES-256-GCM</span></div></section>
+<section class="panel"><div class="panel-head"><span><i></i> LEGACY PACKET RECOVERY</span><small>COMPATIBILITY MODE · V1</small></div>
+<p class="hint">Recover existing D3XX {{# ... #}} packets from the original VFS cipher. New packet creation will use the compact versioned format, not the legacy invisible-character cover.</p>
+<label class="field">D3XX PACKET<textarea id="packet" spellcheck="false" placeholder="Paste an existing D3XX {{# ... #}} packet here…"></textarea></label>
+<label class="field">PASSPHRASE<input id="passphrase" type="password" autocomplete="current-password" placeholder="Legacy built-in key if blank; custom passphrase otherwise" /></label>
+<div class="actions"><button id="decrypt" class="primary">DECRYPT LEGACY PACKET</button><label class="file-button">OPEN .D3XX FILE<input id="packet-file" type="file" accept=".d3xx,.D3XX,text/plain" /></label></div>
+<div id="status" class="status" role="status">Ready. All recovery runs in this browser.</div>
+<section id="result-panel" class="result hidden"><div class="result-head"><b>AUTHENTICATED OUTPUT</b><button id="save" class="subtle">SAVE RESTORED FILE</button></div><pre id="result-meta"></pre><textarea id="result-text" readonly placeholder="Restored UTF-8 text will appear here…"></textarea></section>
+</section>
+<section class="notice"><b>ENGINE MIGRATION</b><p>This is the standalone extraction and legacy recovery foundation. The new compact D3XX packet writer/reader, WASM GZIP adapter, ZIP/folder ingestion, URL streaming, and chunked file workflow are the next implementation stages. The old multi-file wrapper is deliberately not used as the new packet format.</p></section>
+<footer>D3XX // STANDALONE BUILD <span>V0.1.0 · LEGACY READ COMPATIBILITY</span></footer>
+</main><script type="module" src="/src/main.js"></script></body></html>
