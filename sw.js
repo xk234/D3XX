@@ -1,8 +1,7 @@
-const CACHE = "d3xx-shell-v3";
+const CACHE = "d3xx-shell-v4";
 self.addEventListener("install", (event) => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
-  const response = await fetch("/", { cache: "reload" });
-  if (response.ok) await cache.put("/", response);
+  for (const path of ["/", "/manifest.webmanifest", "/d3xx-icon.svg"]) { const response = await fetch(path, { cache: "reload" }); if (response.ok) await cache.put(path, response); }
   await self.skipWaiting();
 })()));
 self.addEventListener("activate", (event) => event.waitUntil((async () => {
