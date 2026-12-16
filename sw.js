@@ -1,4 +1,4 @@
-const CACHE = "d3xx-shell-v2";
+const CACHE = "d3xx-shell-v3";
 self.addEventListener("install", (event) => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   const response = await fetch("/", { cache: "reload" });
