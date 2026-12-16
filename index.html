@@ -1,25 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#050a08" />
-<meta name="description" content="D3XX — local-first authenticated packet encryption." />
-<title>D3XX // Local Packet Engine</title>
-</head>
-<body>
-<div class="scanlines" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="/"><span class="sigil">D</span><span>D3XX <small>// PACKET ENGINE</small></span></a><span class="local-status"><i></i> LOCAL-FIRST</span></header>
-<main class="shell">
-<section class="hero"><div class="eyebrow">0xD3XX · AUTHENTICATED BYTE CONTAINER</div><h1>D3XX <em>PACKET ENGINE</em></h1><p>Compact packets. Authenticated encryption. Incremental processing. Built to run locally and work offline.</p><div class="tags"><span>NO BACKEND</span><span>OFFLINE-FIRST</span><span>AES-256-GCM</span></div></section>
-<section class="panel"><div class="panel-head"><span><i></i> LEGACY PACKET RECOVERY</span><small>COMPATIBILITY MODE · V1</small></div>
-<p class="hint">Recover existing D3XX {{# ... #}} packets from the original VFS cipher. New packet creation will use the compact versioned format, not the legacy invisible-character cover.</p>
-<label class="field">D3XX PACKET<textarea id="packet" spellcheck="false" placeholder="Paste an existing D3XX {{# ... #}} packet here…"></textarea></label>
-<label class="field">PASSPHRASE<input id="passphrase" type="password" autocomplete="current-password" placeholder="Legacy built-in key if blank; custom passphrase otherwise" /></label>
-<div class="actions"><button id="decrypt" class="primary">DECRYPT LEGACY PACKET</button><label class="file-button">OPEN .D3XX FILE<input id="packet-file" type="file" accept=".d3xx,.D3XX,text/plain" /></label></div>
-<div id="status" class="status" role="status">Ready. All recovery runs in this browser.</div>
-<section id="result-panel" class="result hidden"><div class="result-head"><b>AUTHENTICATED OUTPUT</b><button id="save" class="subtle">SAVE RESTORED FILE</button></div><pre id="result-meta"></pre><textarea id="result-text" readonly placeholder="Restored UTF-8 text will appear here…"></textarea></section>
-</section>
-<section class="notice"><b>ENGINE MIGRATION</b><p>This is the standalone extraction and legacy recovery foundation. The new compact D3XX packet writer/reader, WASM GZIP adapter, ZIP/folder ingestion, URL streaming, and chunked file workflow are the next implementation stages. The old multi-file wrapper is deliberately not used as the new packet format.</p></section>
-<footer>D3XX // STANDALONE BUILD <span>V0.1.0 · LEGACY READ COMPATIBILITY</span></footer>
-</main><script type="module" src="/src/main.js"></script></body></html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050a08"><meta name="description" content="D3XX — compact authenticated packets, processed locally."><title>D3XX // Packet Engine</title></head>
+<body><div class="scanlines" aria-hidden="true"></div><header class="topbar"><a class="brand" href="/"><span class="sigil">D</span><span>D3XX <small>// PACKET ENGINE</small></span></a><span class="local-status"><i></i> LOCAL · WORKER + WASM</span></header>
+<main class="shell"><section class="hero"><div class="eyebrow">0xD3XX · VERSION 2 PACKET FORMAT</div><h1>D3XX <em>PACKET ENGINE</em></h1><p>Compact binary packets. Authenticated encryption. Adaptive GZIP. Incremental processing — entirely in your browser.</p><div class="tags"><span>NO BACKEND</span><span>OFFLINE-FIRST</span><span>AES-256-GCM</span><span>WASM GZIP</span></div></section>
+<nav class="tabs"><button class="tab active" data-tab="encrypt">ENCRYPT</button><button class="tab" data-tab="decrypt">DECRYPT</button></nav>
+<section class="panel" id="encrypt-panel"><div class="panel-head"><span><i></i> CREATE D3XX PACKET</span><small>V2 · CHUNKED · AUTHENTICATED</small></div>
+<label class="field">TEXT INPUT<textarea id="text-input" placeholder="Type or paste text to encrypt…"></textarea></label><div class="or">OR IMPORT</div><div class="pickers"><label class="file-button">SELECT FILES<input id="files" type="file" multiple></label><label class="file-button">SELECT FOLDER<input id="folder" type="file" webkitdirectory multiple></label></div><div class="url-row"><input id="url" type="url" placeholder="https://example.com/file.bin"><button id="fetch-url" class="subtle">FETCH URL</button></div>
+<label class="field">PASSPHRASE<input id="encrypt-pass" type="password" autocomplete="new-password" placeholder="Use a strong passphrase"></label><div class="field"><div class="field-top"><span>CHUNK SIZE</span><b id="chunk-label">128 KiB</b></div><input id="chunk-size" type="range" min="16" max="256" step="16" value="128"></div>
+<div id="selection" class="selection">No files selected. Text, files, folders, or a URL can be used.</div><div class="actions"><button id="encrypt" class="primary">GENERATE D3XX PACKET</button><button id="cancel" class="subtle" disabled>CANCEL</button></div></section>
+<section class="panel hidden" id="decrypt-panel"><div class="panel-head"><span><i></i> OPEN D3XX PACKET</span><small>AUTHENTICATED RESTORE</small></div><label class="file-drop" for="packet-file"><strong>OPEN A .D3XX PACKET</strong><span>Choose a binary packet file</span><input id="packet-file" type="file" accept=".d3xx,.D3XX,application/octet-stream"></label><label class="field">PASSPHRASE<input id="decrypt-pass" type="password" autocomplete="current-password" placeholder="Packet passphrase"></label><div class="actions"><button id="decrypt" class="primary">DECRYPT & VERIFY</button></div></section>
+<section class="progress-panel hidden" id="progress-panel"><div class="progress-head"><span id="phase">INITIALIZING</span><b id="percent">0%</b></div><div class="progress-track"><div id="progress-bar"></div></div><div class="progress-meta"><span id="progress-detail">Preparing worker…</span><span id="processed">0 B</span></div></section>
+<section class="panel hidden" id="output-panel"><div class="panel-head"><span><i></i> RESULT</span><small id="result-type">D3XX OUTPUT</small></div><div id="output-list" class="output-list"></div></section>
+<div id="status" class="status" role="status">Ready. Compression and cryptography run in a dedicated Web Worker.</div><footer>D3XX // V2.0.0 <span>WEB WORKER · WASM · PBKDF2 · AES-256-GCM</span></footer></main><script type="module" src="/src/main.js"></script></body></html>
