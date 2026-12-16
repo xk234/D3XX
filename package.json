@@ -1,8 +1,17 @@
 {
   "name": "d3xx",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
-  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview --host 0.0.0.0" },
-  "devDependencies": { "vite": "^6.4.1" }
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@hazae41/foras": "^2.1.4"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
 }
